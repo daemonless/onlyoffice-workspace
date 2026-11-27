@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T13:51:42Z",
+  "generated": "2026-11-27T10:06:59Z",
   "image": "onlyoffice-workspace",
   "tags": {
     "latest": {
       "app_version": "12.9.0.1980",
       "arch": "amd64",
-      "generated": "2026-11-25T13:50:33Z",
+      "generated": "2026-11-27T10:05:45Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -252,7 +252,7 @@
               "BSD2CLAUSE"
             ],
             "name": "aom",
-            "version": "3.15.3"
+            "version": "3.15.3_1"
           },
           {
             "licenses": [
@@ -302,7 +302,7 @@
               "BSD2CLAUSE"
             ],
             "name": "dav1d",
-            "version": "1.5.4"
+            "version": "1.5.5"
           },
           {
             "licenses": [
