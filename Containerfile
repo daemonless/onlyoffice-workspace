@@ -5,6 +5,7 @@
 # --------------------------------------------------------------------------
 
 ARG BASE_VERSION=15
+ARG COMMUNITY_SERVER_VERSION="12.9.1.1989"
 
 # ==============================================================================
 # Stage 1: Builder (HyperFastCGI native library + ONLYOFFICE payload staging)
@@ -14,7 +15,7 @@ FROM ghcr.io/daemonless/base:${BASE_VERSION} AS builder
 # Upstream package versions and SHA256s come from ONLYOFFICE's APT index and Docker-CommunityServer:
 #   https://download.onlyoffice.com/repo/debian/dists/squeeze/main/binary-amd64/Packages
 #   https://github.com/ONLYOFFICE/Docker-CommunityServer/blob/master/Dockerfile
-ARG COMMUNITY_SERVER_VERSION="12.9.1.1989"
+ARG COMMUNITY_SERVER_VERSION
 ARG COMMUNITY_SERVER_SHA256="835bcfbed3623ce966d4cc96f68db59b8b4ec4d0f8a1ba6195ed1eb2ea2a6adf"
 ARG CONTROL_PANEL_VERSION="3.6.1.553"
 ARG CONTROL_PANEL_SHA256="3ec022a46b3a7353d07e1061655bb77e08ffa906270692b80e52b7ff1f2ea6ed"
@@ -96,7 +97,7 @@ RUN mkdir -p /tmp/debs /stage && \
 FROM ghcr.io/daemonless/nginx-base:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
-ARG COMMUNITY_SERVER_VERSION="12.9.0.1980"
+ARG COMMUNITY_SERVER_VERSION
 ARG PACKAGES="mono6.8 glib libevent mariadb114-client redis node24 jq bash"
 ARG UPSTREAM_URL="https://api.github.com/repos/ONLYOFFICE/CommunityServer/tags"
 ARG UPSTREAM_JQ='.[0].name | ltrimstr("v")'
