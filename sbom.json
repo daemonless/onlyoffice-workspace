@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T00:53:07Z",
+  "generated": "2026-12-01T16:24:54Z",
   "image": "onlyoffice-workspace",
   "tags": {
     "latest": {
-      "app_version": "12.9.0.1980",
+      "app_version": "12.9.1.1989",
       "arch": "amd64",
-      "generated": "2026-12-01T00:51:44Z",
+      "generated": "2026-12-01T16:23:15Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
