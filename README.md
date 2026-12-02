@@ -20,21 +20,8 @@ This is the full **ONLYOFFICE Workspace** portal (users, Documents, Projects, CR
 | **Source** | [https://github.com/ONLYOFFICE/CommunityServer](https://github.com/ONLYOFFICE/CommunityServer) |
 | **Website** | [https://www.onlyoffice.com/workspace.aspx](https://www.onlyoffice.com/workspace.aspx) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | Built from the official upstream ONLYOFFICE Community Server and Control Panel releases with FreeBSD-native HyperFastCGI. | Most users — recommended. |
-
-## Parts
-
-| Service | Image | Role | |
-|---|---|---|---|
-| **onlyoffice-workspace** | `ghcr.io/daemonless/onlyoffice-workspace:${ONLYOFFICE_WORKSPACE_TAG:-latest}` | Portal web UI, API, Control Panel, and internal Redis cache | [docs](https://github.com/daemonless/onlyoffice-workspace) |
-| **onlyoffice-documentserver** | `ghcr.io/daemonless/onlyoffice:pkg` | Online collaborative editors for documents, spreadsheets, and presentations | [docs](https://github.com/daemonless/onlyoffice) |
-| **mariadb** | `ghcr.io/daemonless/mariadb:latest` | Portal database (users, projects, CRM, calendar, and metadata) | [docs](https://github.com/daemonless/mariadb) |
-| **postgres** | `ghcr.io/daemonless/postgres:16` | Document Server database for real-time collaborative editing state | [docs](https://github.com/daemonless/postgres) |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -900,6 +887,23 @@ allow.mlock
 
 Save the files above, then run `appjail-director up`.
 
+### Fjord
+
+Install and manage **ONLYOFFICE Workspace** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install onlyoffice-workspace
+```
+
+## Parts
+
+| Service | Image | Role | |
+|---|---|---|---|
+| **onlyoffice-workspace** | `ghcr.io/daemonless/onlyoffice-workspace:${ONLYOFFICE_WORKSPACE_TAG:-latest}` | Portal web UI, API, Control Panel, and internal Redis cache | [docs](https://github.com/daemonless/onlyoffice-workspace) |
+| **onlyoffice-documentserver** | `ghcr.io/daemonless/onlyoffice:pkg` | Online collaborative editors for documents, spreadsheets, and presentations | [docs](https://github.com/daemonless/onlyoffice) |
+| **mariadb** | `ghcr.io/daemonless/mariadb:latest` | Portal database (users, projects, CRM, calendar, and metadata) | [docs](https://github.com/daemonless/mariadb) |
+| **postgres** | `ghcr.io/daemonless/postgres:16` | Document Server database for real-time collaborative editing state | [docs](https://github.com/daemonless/postgres) |
+
 ## Setup Instructions
 
 **Modules not included.** External CalDAV/CardDAV sync (Radicale) is not included; the built-in Calendar and People modules work without it. The Mail module (external IMAP/SMTP aggregation) is not included yet.
@@ -944,6 +948,11 @@ Save the files above, then run `appjail-director up`.
 | Path | Description |
 |------|-------------|
 | `/config` | Persistent portal data, uploads, certificates, and logs |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | Built from the official upstream ONLYOFFICE Community Server and Control Panel releases with FreeBSD-native HyperFastCGI. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
