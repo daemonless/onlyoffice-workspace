@@ -128,18 +128,14 @@ LABEL org.opencontainers.image.title="{{ title }}" \
       io.daemonless.healthcheck-url="${HEALTHCHECK_ENDPOINT}" \
       io.daemonless.packages="${PACKAGES}"
 
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     mkdir -p /app /config && \
     printf "%s\n" "${COMMUNITY_SERVER_VERSION}" > /app/version && \
     cert-sync /usr/local/share/certs/ca-root-nss.crt && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* && \
-    find /usr/local -name '*.a' -delete && \
-    rm -rf /usr/local/share/doc /usr/local/share/man /usr/local/include && \
-    rm -rf /usr/local/libexec/gcc* /usr/local/bin/*-portbld-freebsd* /usr/local/*-portbld-freebsd* && \
-    rm -f /usr/local/bin/gcc* /usr/local/bin/g++* /usr/local/bin/gfortran* /usr/local/bin/cpp* /usr/local/bin/c++* && \
-    rm -f /usr/local/lib/libopcodes* /usr/local/lib/libbfd* && \
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite && \
     chown -R bsd:bsd /config
 
 COPY --from=builder /stage/ /
